@@ -1,0 +1,88 @@
+<div class="dashboard">
+  <!-- Top Toolbar -->
+  <mat-toolbar color="primary" class="toolbar">
+    <mat-icon class="logo-icon">assignment</mat-icon>
+    <span class="title">RQMT</span>
+    <span class="subtitle">Requirements Management Tool</span>
+    <span class="spacer"></span>
+
+    <button mat-icon-button (click)="toggleSearch()" matTooltip="Search">
+      <mat-icon>search</mat-icon>
+    </button>
+    <button mat-icon-button matTooltip="Settings">
+      <mat-icon>settings</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <!-- Main Content Area -->
+  <div class="content-wrapper">
+    <!-- Sidebar with Folder Tree -->
+    <mat-sidenav-container class="sidenav-container">
+      <mat-sidenav mode="side" opened class="sidenav">
+        <div class="sidenav-header">
+          <h3>Structure</h3>
+          <button mat-icon-button (click)="createFolder()" matTooltip="New Folder">
+            <mat-icon>create_new_folder</mat-icon>
+          </button>
+        </div>
+
+        <app-folder-tree
+          [folders]="folders"
+          [selectedFolder]="selectedFolder"
+          (folderSelected)="onFolderSelected($event)"
+        ></app-folder-tree>
+      </mat-sidenav>
+
+      <!-- Main Content -->
+      <mat-sidenav-content class="main-content">
+        <!-- Search Bar (collapsible) -->
+        <div class="search-bar" *ngIf="showSearch">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput placeholder="Search requirements..." [(ngModel)]="searchQuery" (input)="onSearch()">
+            <button mat-icon-button matSuffix (click)="clearSearch()" *ngIf="searchQuery">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <div class="folder-path">
+            <mat-icon>folder</mat-icon>
+            <span>{{ selectedFolder ? selectedFolder.name : 'All Requirements' }}</span>
+          </div>
+
+          <div class="actions">
+            <button mat-raised-button color="primary" (click)="createRequirement()">
+              <mat-icon>add</mat-icon>
+              New Requirement
+            </button>
+            <button mat-stroked-button [matMenuTriggerFor]="filterMenu">
+              <mat-icon>filter_list</mat-icon>
+              Filter
+            </button>
+            <mat-menu #filterMenu="matMenu">
+              <button mat-menu-item (click)="filterByStatus('all')">All</button>
+              <button mat-menu-item (click)="filterByStatus('draft')">Draft</button>
+              <button mat-menu-item (click)="filterByStatus('approved')">Approved</button>
+              <button mat-menu-item (click)="filterByStatus('rejected')">Rejected</button>
+              <mat-divider></mat-divider>
+              <button mat-menu-item (click)="filterByCategory('mandatory')">Mandatory</button>
+              <button mat-menu-item (click)="filterByCategory('optional')">Optional</button>
+            </mat-menu>
+          </div>
+        </div>
+
+        <!-- Requirements List -->
+        <div class="requirements-container">
+          <app-requirement-list
+            [requirements]="filteredRequirements"
+            (requirementSelected)="onRequirementSelected($event)"
+            (requirementDeleted)="onRequirementDeleted($event)"
+          ></app-requirement-list>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</div>

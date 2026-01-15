@@ -1,0 +1,132 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f7fa;
+
+  .toolbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+
+    .logo-icon {
+      margin-right: 12px;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      margin-left: 16px;
+      font-size: 14px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+  }
+
+  .content-wrapper {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .sidenav-container {
+    height: 100%;
+
+    .sidenav {
+      width: 280px;
+      background: white;
+      border-right: 1px solid #e0e4e8;
+
+      .sidenav-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        border-bottom: 1px solid #e0e4e8;
+
+        h3 {
+          margin: 0;
+          font-size: 16px;
+          font-weight: 600;
+          color: #1a202c;
+        }
+      }
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      background-color: #f5f7fa;
+
+      .search-bar {
+        padding: 16px 24px;
+        background: white;
+        border-bottom: 1px solid #e0e4e8;
+        animation: slideDown 0.3s ease-in-out;
+
+        .search-field {
+          width: 100%;
+        }
+      }
+
+      .action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 24px;
+        background: white;
+        border-bottom: 1px solid #e0e4e8;
+
+        .folder-path {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-weight: 500;
+          color: #4a5568;
+
+          mat-icon {
+            color: #667eea;
+          }
+        }
+
+        .actions {
+          display: flex;
+          gap: 12px;
+
+          button {
+            mat-icon {
+              margin-right: 4px;
+            }
+          }
+        }
+      }
+
+      .requirements-container {
+        flex: 1;
+        overflow: auto;
+        padding: 24px;
+      }
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

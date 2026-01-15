@@ -1,0 +1,18 @@
+<div class="folder-tree">
+  <div
+    class="folder-item"
+    [class.selected]="isSelected(null)"
+    (click)="onSelectFolder(null)">
+    <mat-icon>home</mat-icon>
+    <span>All Requirements</span>
+  </div>
+
+  <div
+    *ngFor="let folder of folders"
+    class="folder-item"
+    [class.selected]="isSelected(folder)"
+    (click)="onSelectFolder(folder)">
+    <mat-icon>folder</mat-icon>
+    <span>{{ folder.name }}</span>
+  </div>
+</div>

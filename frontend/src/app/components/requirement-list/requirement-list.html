@@ -1,0 +1,48 @@
+<div class="requirement-list">
+  <div *ngIf="requirements.length === 0" class="empty-state">
+    <mat-icon>description</mat-icon>
+    <h3>No Requirements</h3>
+    <p>Create your first requirement to get started</p>
+  </div>
+
+  <mat-card *ngFor="let req of requirements" class="requirement-card" (click)="onSelect(req)">
+    <mat-card-header>
+      <div class="header-content">
+        <div class="title-section">
+          <span class="identifier">{{ req.identifier }}</span>
+          <h3>{{ req.title }}</h3>
+        </div>
+        <div class="actions">
+          <button mat-icon-button (click)="onDelete($event, req)" matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="description">{{ req.description }}</p>
+
+      <div class="metadata">
+        <mat-chip-set>
+          <mat-chip [color]="getCategoryColor(req.category)" [highlighted]="req.category !== 'unknown'">
+            {{ req.category }}
+          </mat-chip>
+          <mat-chip class="status-chip" [style.background-color]="getStatusColor(req.status)">
+            {{ req.status }}
+          </mat-chip>
+          <mat-chip *ngIf="req.priority">Priority: {{ req.priority }}</mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div *ngIf="req.actor || req.verb || req.entity" class="nlp-analysis">
+        <div class="nlp-badge" matTooltip="NLP Analysis">
+          <mat-icon>psychology</mat-icon>
+          <span *ngIf="req.actor">Actor: {{ req.actor }}</span>
+          <span *ngIf="req.verb">Action: {{ req.verb }}</span>
+          <span *ngIf="req.entity">Object: {{ req.entity }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
